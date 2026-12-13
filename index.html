@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Academic Homepage of Pei-lin Li (李沛霖), Tsinghua University — Computer Science & Technology and Finance. Research in LLMs, In-Context Learning, Multimodal Reasoning, and Robotics.">
+  <meta property="og:title" content="Pei-lin Li (李沛霖) — Academic Homepage">
+  <meta property="og:description" content="Undergraduate in Computer Science & Technology and Finance at Tsinghua University. Research in LLMs, In-Context Learning, Multimodal Reasoning, and Robotics.">
+  <meta property="og:type" content="website">
+  <title>Pei-lin Li (李沛霖) — Tsinghua University</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('site-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient-wash" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#about" class="brand" id="nav-brand">
+        <img class="brand-logo" src="assets/turtle-logo.png" alt="" width="28" height="28" aria-hidden="true">
+        <span id="nav-brand-name">Pei-lin Li</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <div class="topbar-controls">
+        <button type="button" class="control-btn icon-btn particles-btn is-active" id="particles-toggle" aria-label="Toggle Ambient Particles" aria-pressed="true" title="Toggle Ambient Particles / 切换背景微光粒子">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path>
+            <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+          </svg>
+        </button>
+        <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch Language" title="Switch English / 中文">
+          <span class="lang-label" id="lang-toggle-label">中文</span>
+        </button>
+        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Toggle Color Theme" title="Toggle Light / Dark Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="control-btn icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" hidden></nav>
+  </header>
+
+  <div class="page-shell">
+    <!-- Left Sticky Profile Column -->
+    <aside class="sidebar" aria-label="Profile Information">
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img id="profile-avatar" src="assets/avatar.jpg" alt="Pei-lin Li" width="220" height="220">
+        </div>
+        <div class="profile-identity">
+          <h1 class="profile-name" id="profile-name">Pei-lin Li</h1>
+          <p class="profile-alt-name" id="profile-alt-name">李沛霖</p>
+          <p class="profile-role" id="profile-role"></p>
+          <p class="profile-affiliation" id="profile-affiliation"></p>
+        </div>
+
+        <div class="profile-meta" id="profile-meta"></div>
+
+        <div class="profile-actions" id="profile-links"></div>
+      </div>
+    </aside>
+
+    <!-- Right Main Academic Content Column -->
+    <main class="content" id="main-content">
+      <section class="section" id="about">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n-section="about">About</h2>
+        </div>
+        <div class="bio-body" id="about-bio"></div>
+        <div class="interests-block">
+          <h3 class="subsection-title" id="interests-title">Research Interests</h3>
+          <div class="chip-list" id="research-interests"></div>
+        </div>
+      </section>
+
+      <section class="section" id="news">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n-section="news">News</h2>
+        </div>
+        <ul class="news-list" id="news-list"></ul>
+      </section>
+
+      <section class="section" id="publications">
+        <div class="section-header section-header-row">
+          <h2 class="section-title" data-i18n-section="publications">Publications</h2>
+          <div class="filter-group" id="pub-filters" role="tablist" aria-label="Filter publications"></div>
+        </div>
+        <div class="pub-list" id="pub-list"></div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n-section="experience">Education &amp; Experience</h2>
+        </div>
+        <h3 class="subsection-title exp-sub-title" id="edu-subtitle">Education</h3>
+        <div class="timeline" id="education-list"></div>
+
+        <h3 class="subsection-title exp-sub-title" id="research-exp-subtitle">Research Experience</h3>
+        <div class="timeline" id="experience-list"></div>
+
+        <h3 class="subsection-title exp-sub-title" id="industry-exp-subtitle">Industry Experience</h3>
+        <div class="timeline" id="industry-list"></div>
+      </section>
+
+      <section class="section" id="service">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n-section="service">Social Service</h2>
+        </div>
+        <ul class="service-list" id="service-list"></ul>
+      </section>
+
+      <section class="section" id="hobby">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n-section="hobby">Hobbies</h2>
+        </div>
+
+        <h3 class="subsection-title hobby-sub-title" id="hobby-lit-subtitle">Literature &amp; Creative Writing</h3>
+        <p class="hobby-intro" id="hobby-intro"></p>
+        <div class="story-grid" id="story-grid"></div>
+
+        <div class="hobby-extras" id="hobby-extras"></div>
+      </section>
+
+      <footer class="site-footer" id="site-footer"></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Paper Figure Preview" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="particles.js"></script>
+</body>
+</html>

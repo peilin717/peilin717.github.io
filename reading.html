@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="短篇小说阅读 — 李沛霖 (Pei-lin Li)">
+  <title>阅读 — 李沛霖 (Pei-lin Li)</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-navy));
+      z-index: 200;
+      transition: width 80ms linear;
+    }
+
+    .reading-topbar-inner {
+      max-width: 820px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .back-link:hover {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .story-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .switch-tab {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .switch-tab:hover {
+      text-decoration: none;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .switch-tab.active {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary-line);
+      background: var(--accent-primary-soft);
+      font-weight: 600;
+    }
+
+    .reading-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 52px 28px 96px;
+    }
+
+    .manuscript-card {
+      background: rgba(255, 254, 251, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 52px 56px 56px;
+      box-shadow: var(--shadow-card);
+    }
+
+    html[data-theme="dark"] .manuscript-card {
+      background: rgba(24, 24, 29, 0.88);
+    }
+
+    .story-header {
+      text-align: center;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .story-header::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -1px;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 2px;
+      background: var(--accent-primary);
+    }
+
+    .story-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .story-title-en {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      font-size: 12.8px;
+      color: var(--text-muted);
+    }
+
+    .story-epigraph {
+      margin: 0 auto 34px;
+      max-width: 460px;
+      padding: 16px 22px;
+      border-left: 2.5px solid var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+    }
+
+    .story-epigraph .epi-source {
+      display: block;
+      text-align: right;
+      margin-top: 4px;
+      font-size: 13.8px;
+      color: var(--text-muted);
+    }
+
+    .story-body {
+      font-family: var(--font-serif);
+      font-size: var(--reading-size, 17px);
+      line-height: 2.08;
+      color: var(--text-primary);
+      letter-spacing: 0.015em;
+    }
+
+    .story-body p {
+      margin: 0 0 1.05em;
+      text-indent: 2em;
+      text-align: justify;
+    }
+
+    .story-chapter {
+      margin: 2.4em 0 1.4em !important;
+      text-indent: 0 !important;
+      text-align: center !important;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      color: var(--accent-primary);
+    }
+
+    .story-colophon {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-subtle);
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .story-nav-bottom {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.8px;
+    }
+
+    .story-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+
+    .story-nav-btn:hover {
+      text-decoration: none;
+      border-color: var(--accent-primary-line);
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    @media (max-width: 680px) {
+      .reading-shell {
+        padding: 24px 16px 64px;
+      }
+
+      .manuscript-card {
+        padding: 32px 22px 36px;
+      }
+
+      .story-title {
+        font-size: 24px;
+      }
+
+      .story-switcher {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('site-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+  <div class="ambient-wash" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="reading-topbar-inner">
+      <a href="index.html#hobby" class="back-link">&larr; 返回主页 / Home</a>
+      <nav class="story-switcher" id="story-switcher" aria-label="Switch Story">
+        <a href="reading.html?story=turtle" class="switch-tab" data-story-tab="turtle">乌龟的隐秘生活</a>
+        <a href="reading.html?story=aquarium" class="switch-tab" data-story-tab="aquarium">飞越海洋馆</a>
+        <a href="reading.html?story=traceless" class="switch-tab" data-story-tab="traceless">了无痕</a>
+      </nav>
+      <div class="topbar-controls">
+        <button type="button" class="control-btn" id="font-dec" title="缩小字号">A-</button>
+        <button type="button" class="control-btn" id="font-inc" title="放大字号">A+</button>
+        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Toggle Color Theme" title="切换浅色 / 深色">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="reading-shell">
+    <article class="manuscript-card">
+      <header class="story-header">
+        <h1 class="story-title" id="story-title"></h1>
+        <p class="story-title-en" id="story-title-en"></p>
+        <div class="story-meta" id="story-meta"></div>
+      </header>
+
+      <blockquote class="story-epigraph" id="story-epigraph" hidden></blockquote>
+
+      <div class="story-body" id="story-body"></div>
+
+      <div class="story-colophon" id="story-colophon"></div>
+    </article>
+
+    <div class="story-nav-bottom" id="story-nav-bottom"></div>
+  </main>
+
+  <script src="stories.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var STORIES = window.STORIES_DATA || {};
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get("theme");
+      if (qTheme === "dark" || qTheme === "light") {
+        document.documentElement.setAttribute("data-theme", qTheme);
+      }
+
+      var key = params.get("story");
+      if (!STORIES[key]) key = "turtle";
+      var story = STORIES[key];
+      if (!story) return;
+
+      document.title = story.title + " — 李沛霖 (Pei-lin Li)";
+      document.getElementById("story-title").textContent = story.title;
+      document.getElementById("story-title-en").textContent = story.titleEn;
+      document.getElementById("story-meta").innerHTML =
+        "<span>作者：" + story.author + "</span><span>·</span><span>" + story.year + "</span><span>·</span><span>" + story.wordCount + "</span><span>·</span><span>" + story.readTime + "</span>";
+
+      document.querySelectorAll("[data-story-tab]").forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("data-story-tab") === key);
+      });
+
+      var epiEl = document.getElementById("story-epigraph");
+      if (story.epigraph && story.epigraph.length > 0) {
+        epiEl.hidden = false;
+        epiEl.innerHTML =
+          "<span>" + story.epigraph[0] + "</span>" +
+          (story.epigraph[1] ? '<span class="epi-source">' + story.epigraph[1] + "</span>" : "");
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      var bodyHtml = story.paragraphs.map(function (para) {
+        if (/^[1-9]\d?$/.test(para.trim())) {
+          return '<p class="story-chapter">— ' + escapeHtml(para.trim()) + " —</p>";
+        }
+        return "<p>" + escapeHtml(para) + "</p>";
+      }).join("");
+      document.getElementById("story-body").innerHTML = bodyHtml;
+      document.getElementById("story-colophon").textContent = story.author + " · " + story.colophon;
+
+      var order = ["turtle", "aquarium", "traceless"];
+      var idx = order.indexOf(key);
+      var nextKey = order[(idx + 1) % order.length];
+      var other = STORIES[nextKey];
+      document.getElementById("story-nav-bottom").innerHTML =
+        '<a class="story-nav-btn" href="index.html#hobby">&larr; 返回主页</a>' +
+        (other ? '<a class="story-nav-btn" href="reading.html?story=' + nextKey + '">下一篇：《' + escapeHtml(other.title) + '》 &rarr;</a>' : "");
+
+      // Reading font size controls
+      var fontSize = 17;
+      try {
+        var savedSize = parseInt(localStorage.getItem("reading-font-size"), 10);
+        if (savedSize >= 14 && savedSize <= 22) fontSize = savedSize;
+      } catch (e) {}
+      function applySize() {
+        document.documentElement.style.setProperty("--reading-size", fontSize + "px");
+        try { localStorage.setItem("reading-font-size", String(fontSize)); } catch (e) {}
+      }
+      applySize();
+      document.getElementById("font-dec").addEventListener("click", function () {
+        fontSize = Math.max(14, fontSize - 1);
+        applySize();
+      });
+      document.getElementById("font-inc").addEventListener("click", function () {
+        fontSize = Math.min(22, fontSize + 1);
+        applySize();
+      });
+
+      // Theme toggle
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") || "light";
+        var next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("site-theme", next); } catch (e) {}
+      });
+
+      // Reading progress bar
+      var progressEl = document.getElementById("reading-progress");
+      window.addEventListener("scroll", function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
