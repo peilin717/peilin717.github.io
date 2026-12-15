@@ -170,6 +170,14 @@ window.SITE_DATA = {
     },
     {
       date: "2026-10",
+      badge: { en: "Lab", zh: "实习" },
+      text: {
+        en: "Joined <a href=\"https://air-dream.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">AIR-DREAM Lab</a> at the Institute for AI Industry Research (AIR), Tsinghua University, advised by Prof. <a href=\"https://zhanxianyuan.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">Xianyuan Zhan</a>.",
+        zh: "加入清华大学智能产业研究院（AIR）<a href=\"https://air-dream.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">AIR-DREAM 实验室</a>实习，师从<a href=\"https://zhanxianyuan.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">詹仙园</a>教授。"
+      }
+    },
+    {
+      date: "2026-10",
       badge: { en: "Intern", zh: "实习" },
       text: {
         en: "Joined <strong>ComindX</strong> as an Algorithm Research Intern.",
@@ -193,15 +201,7 @@ window.SITE_DATA = {
       }
     },
     {
-      date: "2026",
-      badge: { en: "Lab", zh: "实习" },
-      text: {
-        en: "Joined <a href=\"https://air-dream.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">AIR-DREAM Lab</a> at the Institute for AI Industry Research (AIR), Tsinghua University, advised by Prof. <a href=\"https://zhanxianyuan.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">Xianyuan Zhan</a>.",
-        zh: "加入清华大学智能产业研究院（AIR）<a href=\"https://air-dream.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">AIR-DREAM 实验室</a>实习，师从<a href=\"https://zhanxianyuan.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">詹仙园</a>教授。"
-      }
-    },
-    {
-      date: "2025",
+      date: "2025-09",
       badge: { en: "Paper", zh: "论文" },
       text: {
         en: "<strong>RBench-V</strong> published in <strong>NeurIPS (Datasets and Benchmarks Track)</strong> (<a href=\"https://evalmodels.github.io/rbenchv\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>).",
@@ -209,7 +209,7 @@ window.SITE_DATA = {
       }
     },
     {
-      date: "2025",
+      date: "2025-02",
       badge: { en: "Lab", zh: "进组" },
       text: {
         en: "Joined the <a href=\"https://cg.cs.tsinghua.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">Graphics &amp; Geometric Computing Group</a> at Tsinghua University (Prof. <a href=\"https://cg.cs.tsinghua.edu.cn/shimin.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Shi-Min Hu</a>’s group).",
@@ -413,7 +413,7 @@ window.SITE_DATA = {
 
   experience: [
     {
-      period: "2026 – Present",
+      period: "Oct. 2026 – Present",
       logo: "assets/logos/air_dream.png",
       logoAlt: "AIR-DREAM Lab",
       title: {
@@ -430,7 +430,7 @@ window.SITE_DATA = {
       }
     },
     {
-      period: "2025 – Present",
+      period: "Feb. 2025 – Present",
       logo: "assets/logos/cg_lab.svg",
       logoAlt: "Graphics & Geometric Computing Group",
       title: {
