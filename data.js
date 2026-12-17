@@ -212,8 +212,8 @@ window.SITE_DATA = {
       date: "2025-09",
       badge: { en: "Paper", zh: "论文" },
       text: {
-        en: "<strong>RBench-V</strong> published in <strong>NeurIPS (Datasets and Benchmarks Track)</strong> (<a href=\"https://evalmodels.github.io/rbenchv\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>).",
-        zh: "<strong>RBench-V</strong> 发表在 <strong>NeurIPS (Datasets and Benchmarks Track)</strong>（<a href=\"https://evalmodels.github.io/rbenchv\" target=\"_blank\" rel=\"noopener noreferrer\">项目主页</a>）。"
+        en: "<strong>RBench-V</strong> published in <strong>NeurIPS 2025 (Datasets and Benchmarks Track)</strong> (<a href=\"https://evalmodels.github.io/rbenchv\" target=\"_blank\" rel=\"noopener noreferrer\">Project</a>).",
+        zh: "<strong>RBench-V</strong> 发表在 <strong>NeurIPS 2025 (Datasets and Benchmarks Track)</strong>（<a href=\"https://evalmodels.github.io/rbenchv\" target=\"_blank\" rel=\"noopener noreferrer\">项目主页</a>）。"
       }
     },
     {
@@ -358,11 +358,11 @@ window.SITE_DATA = {
     {
       id: "pub-rbenchv-neurips",
       category: "conference",
-      venueShort: "NeurIPS",
+      venueShort: "NeurIPS 2025",
       thumbnail: "assets/papers/rbenchv.png",
       venueFull: {
-        en: "Advances in Neural Information Processing Systems 38 (Datasets and Benchmarks Track)",
-        zh: "NeurIPS (Advances in Neural Information Processing Systems 38, Datasets & Benchmarks Track)"
+        en: "Advances in Neural Information Processing Systems 38 (NeurIPS 2025, Datasets and Benchmarks Track)",
+        zh: "NeurIPS 2025 (Advances in Neural Information Processing Systems 38, Datasets & Benchmarks Track)"
       },
       tag: { en: "Multimodal Reasoning", zh: "多模态视觉推理" },
       title: {
