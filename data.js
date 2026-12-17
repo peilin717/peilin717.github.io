@@ -161,6 +161,14 @@ window.SITE_DATA = {
 
   news: [
     {
+      date: "2026-12",
+      badge: { en: "Accept", zh: "录用" },
+      text: {
+        en: "Our first-author paper <strong>When Context Misleads</strong> (FakeContextBench &amp; J-ICL) has been accepted to <strong>ICLR 2027</strong>! (<a href=\"https://openreview.net/forum?id=FX6Hfxok1S\" target=\"_blank\" rel=\"noopener noreferrer\">OpenReview</a>, <a href=\"https://arxiv.org/abs/2609.27603\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>, <a href=\"https://github.com/peilin717/FakeContext-Bench\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a>)",
+        zh: "第一作者论文 <strong>When Context Misleads</strong>（FakeContextBench &amp; J-ICL）被 <strong>ICLR 2027</strong> 录用！（<a href=\"https://openreview.net/forum?id=FX6Hfxok1S\" target=\"_blank\" rel=\"noopener noreferrer\">OpenReview</a>，<a href=\"https://arxiv.org/abs/2609.27603\" target=\"_blank\" rel=\"noopener noreferrer\">arXiv</a>，<a href=\"https://github.com/peilin717/FakeContext-Bench\" target=\"_blank\" rel=\"noopener noreferrer\">代码</a>）"
+      }
+    },
+    {
       date: "2026-11",
       badge: { en: "Paper", zh: "论文" },
       text: {
@@ -228,6 +236,48 @@ window.SITE_DATA = {
 
   publications: [
     {
+      id: "pub-when-context-misleads-2027",
+      category: "conference",
+      featured: true,
+      venueShort: "ICLR 2027",
+      highlightBadge: { en: "First Author", zh: "第一作者" },
+      thumbnail: "assets/papers/jicl.png",
+      venueFull: {
+        en: "International Conference on Learning Representations (ICLR), 2027 · First Author",
+        zh: "ICLR 2027 (International Conference on Learning Representations) · 第一作者"
+      },
+      tag: { en: "LLM · In-Context Learning", zh: "大模型 · 上下文学习" },
+      title: {
+        en: "When Context Misleads: In-context Learning with Jurisdiction in Large Language Models",
+        zh: "When Context Misleads: In-context Learning with Jurisdiction in Large Language Models"
+      },
+      authors: [
+        { name: "Pei-lin Li", self: true },
+        { name: "Qingle Liu", self: false },
+        { name: "Junyang Feng", self: false },
+        { name: "Siyu Li", self: false },
+        { name: "Sunqi Fan", self: false },
+        { name: "Xin-Sheng Chen", self: false },
+        { name: "Shuojin Yang", self: false }
+      ],
+      links: [
+        { label: "OpenReview", url: "https://openreview.net/forum?id=FX6Hfxok1S" },
+        { label: "arXiv", url: "https://arxiv.org/abs/2609.27603" },
+        { label: "PDF", url: "https://arxiv.org/pdf/2609.27603" },
+        { label: "Code", url: "https://github.com/peilin717/FakeContext-Bench" }
+      ],
+      abstract: {
+        en: "Existing In-Context Learning (ICL) post-training methods excel at extracting patterns from demonstrations while often neglecting context authority—the ability to determine whether contextual information should govern the final answer. We introduce FakeContextBench across seven domains and show that prevalent ICL fine-tuning can reduce reality accuracy by up to 14.95 percentage points. We propose Jurisdiction In-Context Learning (J-ICL), incorporating context validation into the training objective: across four backbones, J-ICL improves ICLEval by +5.84 points and reality accuracy by +9.20 points over base models, and raises Reality Rate by +18.09 points over MetaICL and Symbol Tuning.",
+        zh: "现有上下文学习（ICL）后训练方法擅长从示例中抽取模式，却常忽视“语境权威性”（判断上下文是否应当主导最终回答）。本文提出覆盖七个领域的伪科学语境基准 FakeContextBench，发现常见 ICL 微调反而会令真实性准确率下降最高 14.95 个百分点；为此提出带上下文校验目标的后训练框架 Jurisdiction In-Context Learning（J-ICL），在四个基座模型上同时提升了 ICLEval（+5.84）与真实性准确率（+9.20），较 MetaICL 和 Symbol Tuning 将 Reality Rate 平均提升 18.09 个百分点。"
+      },
+      bibtex: `@inproceedings{li2027whencontextmisleads,
+  title     = {When Context Misleads: In-context Learning with Jurisdiction in Large Language Models},
+  author    = {Li, Pei-lin and Liu, Qingle and Feng, Junyang and Li, Siyu and Fan, Sunqi and Chen, Xin-Sheng and Yang, Shuojin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}`
+    },
+    {
       id: "pub-iclworld-2026",
       category: "preprint",
       venueShort: "arXiv 2026",
@@ -265,45 +315,6 @@ window.SITE_DATA = {
   title   = {ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds},
   author  = {Liu, Qingle and Li, Jieming and Li, Pei-lin and Zheng, Shenghan and Yang, Ruize and Fan, Sunqi and Hong, Deyao and Gao, Huan-ang and Guo, Meng-Hao and Yang, Shuojin},
   journal = {arXiv:2611.32649},
-  year    = {2026}
-}`
-    },
-    {
-      id: "pub-when-context-misleads-2026",
-      category: "preprint",
-      venueShort: "arXiv 2026",
-      thumbnail: "assets/papers/jicl.png",
-      venueFull: {
-        en: "arXiv paper arXiv:2609.27603, Sep 2026 · First Author",
-        zh: "arXiv 论文 arXiv:2609.27603，2026 年 9 月 · 第一作者"
-      },
-      tag: { en: "LLM · In-Context Learning", zh: "大模型 · 上下文学习" },
-      title: {
-        en: "When Context Misleads: In-context Learning with Jurisdiction in Large Language Models",
-        zh: "When Context Misleads: In-context Learning with Jurisdiction in Large Language Models"
-      },
-      authors: [
-        { name: "Pei-lin Li", self: true },
-        { name: "Qingle Liu", self: false },
-        { name: "Junyang Feng", self: false },
-        { name: "Siyu Li", self: false },
-        { name: "Sunqi Fan", self: false },
-        { name: "Xin-Sheng Chen", self: false },
-        { name: "Shuojin Yang", self: false }
-      ],
-      links: [
-        { label: "arXiv", url: "https://arxiv.org/abs/2609.27603" },
-        { label: "PDF", url: "https://arxiv.org/pdf/2609.27603" },
-        { label: "Code", url: "https://github.com/peilin717/FakeContext-Bench" }
-      ],
-      abstract: {
-        en: "Existing In-Context Learning (ICL) post-training methods excel at extracting patterns from demonstrations while often neglecting context authority—the ability to determine whether contextual information should govern the final answer. We introduce FakeContextBench across seven domains and show that prevalent ICL fine-tuning can reduce reality accuracy by up to 14.95 percentage points. We propose Jurisdiction In-Context Learning (J-ICL), incorporating context validation into the training objective: across four backbones, J-ICL improves ICLEval by +5.84 points and reality accuracy by +9.20 points over base models, and raises Reality Rate by +18.09 points over MetaICL and Symbol Tuning.",
-        zh: "现有上下文学习（ICL）后训练方法擅长从示例中抽取模式，却常忽视“语境权威性”（判断上下文是否应当主导最终回答）。本文提出覆盖七个领域的伪科学语境基准 FakeContextBench，发现常见 ICL 微调反而会令真实性准确率下降最高 14.95 个百分点；为此提出带上下文校验目标的后训练框架 Jurisdiction In-Context Learning（J-ICL），在四个基座模型上同时提升了 ICLEval（+5.84）与真实性准确率（+9.20），较 MetaICL 和 Symbol Tuning 将 Reality Rate 平均提升 18.09 个百分点。"
-      },
-      bibtex: `@article{li2026whencontextmisleads,
-  title   = {When Context Misleads: In-context Learning with Jurisdiction in Large Language Models},
-  author  = {Li, Pei-lin and Liu, Qingle and Feng, Junyang and Li, Siyu and Fan, Sunqi and Chen, Xin-Sheng and Yang, Shuojin},
-  journal = {arXiv:2609.27603},
   year    = {2026}
 }`
     },

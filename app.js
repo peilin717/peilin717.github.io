@@ -220,13 +220,19 @@
         return '<a class="action-chip" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>";
       }).join("");
 
-      const badgeClass = pub.category === "preprint" ? "venue-badge preprint" : "venue-badge";
+      const badgeClass = pub.category === "preprint"
+        ? "venue-badge preprint"
+        : (pub.featured ? "venue-badge is-featured" : "venue-badge");
+      const highlightText = t(pub.highlightBadge);
+      const highlightHtml = highlightText
+        ? '<span class="highlight-badge">' + escapeHtml(highlightText) + "</span>"
+        : "";
       const hasThumb = Boolean(pub.thumbnail);
       const titleText = t(pub.title);
 
       const mediaHtml = hasThumb
         ? '<div class="pub-media">' +
-            '<div class="pub-top"><span class="' + badgeClass + '">' + escapeHtml(pub.venueShort) + "</span></div>" +
+            '<div class="pub-top"><span class="' + badgeClass + '">' + escapeHtml(pub.venueShort) + "</span>" + highlightHtml + "</div>" +
             '<button type="button" class="pub-thumb-btn" data-zoom-src="' + escapeHtml(pub.thumbnail) + '" data-zoom-caption="' + escapeHtml(titleText) + '" title="' + escapeHtml(ui.buttons.zoomHint || "Zoom") + '">' +
               '<img src="' + escapeHtml(pub.thumbnail) + '" alt="' + escapeHtml(titleText) + ' figure" loading="lazy">' +
             "</button>" +
@@ -235,9 +241,9 @@
 
       const topBarHtml = hasThumb
         ? '<div class="pub-top"><span class="pub-tag">' + escapeHtml(t(pub.tag)) + "</span></div>"
-        : '<div class="pub-top"><span class="' + badgeClass + '">' + escapeHtml(pub.venueShort) + '</span><span class="pub-tag">' + escapeHtml(t(pub.tag)) + "</span></div>";
+        : '<div class="pub-top"><span class="' + badgeClass + '">' + escapeHtml(pub.venueShort) + "</span>" + highlightHtml + '<span class="pub-tag">' + escapeHtml(t(pub.tag)) + "</span></div>";
 
-      return '<article class="pub-card" data-pub-id="' + escapeHtml(pub.id) + '">' +
+      return '<article class="pub-card' + (pub.featured ? " is-featured" : "") + '" data-pub-id="' + escapeHtml(pub.id) + '">' +
         '<div class="pub-main' + (hasThumb ? "" : " no-thumb") + '">' +
           mediaHtml +
           '<div class="pub-content">' +
