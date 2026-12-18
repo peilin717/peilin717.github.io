@@ -19,7 +19,7 @@ window.SITE_DATA = {
 
   ui: {
     en: {
-      pageTitle: "Pei-lin Li (李沛霖) — Tsinghua University",
+      pageTitle: "Pei-Lin Li (李沛霖) — Tsinghua University",
       langSwitch: "中文",
       nav: [
         { id: "about", label: "About" },
@@ -58,7 +58,7 @@ window.SITE_DATA = {
       footerRight: "Built with pure HTML/CSS/JS · Hosted on GitHub Pages"
     },
     zh: {
-      pageTitle: "李沛霖 (Pei-lin Li) — 清华大学学术主页",
+      pageTitle: "李沛霖 (Pei-Lin Li) — 清华大学学术主页",
       langSwitch: "EN",
       nav: [
         { id: "about", label: "简介" },
@@ -101,12 +101,12 @@ window.SITE_DATA = {
   profile: {
     avatar: "assets/avatar.jpg",
     name: {
-      en: "Pei-lin Li",
+      en: "Pei-Lin Li",
       zh: "李沛霖"
     },
     altName: {
       en: "李沛霖",
-      zh: "Pei-lin Li"
+      zh: "Pei-Lin Li"
     },
     role: {
       en: "Undergraduate (Class of 2024)<br>B.Eng. in CS &amp; B.Econ. in Finance",
@@ -252,7 +252,7 @@ window.SITE_DATA = {
         zh: "When Context Misleads: In-context Learning with Jurisdiction in Large Language Models"
       },
       authors: [
-        { name: "Pei-lin Li", self: true },
+        { name: "Pei-Lin Li", self: true },
         { name: "Qingle Liu", self: false },
         { name: "Junyang Feng", self: false },
         { name: "Siyu Li", self: false },
@@ -272,7 +272,7 @@ window.SITE_DATA = {
       },
       bibtex: `@inproceedings{li2027whencontextmisleads,
   title     = {When Context Misleads: In-context Learning with Jurisdiction in Large Language Models},
-  author    = {Li, Pei-lin and Liu, Qingle and Feng, Junyang and Li, Siyu and Fan, Sunqi and Chen, Xin-Sheng and Yang, Shuojin},
+  author    = {Li, Pei-Lin and Liu, Qingle and Feng, Junyang and Li, Siyu and Fan, Sunqi and Chen, Xin-Sheng and Yang, Shuojin},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
 }`
@@ -294,7 +294,7 @@ window.SITE_DATA = {
       authors: [
         { name: "Qingle Liu", self: false },
         { name: "Jieming Li", self: false },
-        { name: "Pei-lin Li", self: true },
+        { name: "Pei-Lin Li", self: true },
         { name: "Shenghan Zheng", self: false },
         { name: "Ruize Yang", self: false },
         { name: "Sunqi Fan", self: false },
@@ -313,7 +313,7 @@ window.SITE_DATA = {
       },
       bibtex: `@article{liu2026iclworld,
   title   = {ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds},
-  author  = {Liu, Qingle and Li, Jieming and Li, Pei-lin and Zheng, Shenghan and Yang, Ruize and Fan, Sunqi and Hong, Deyao and Gao, Huan-ang and Guo, Meng-Hao and Yang, Shuojin},
+  author  = {Liu, Qingle and Li, Jieming and Li, Pei-Lin and Zheng, Shenghan and Yang, Ruize and Fan, Sunqi and Hong, Deyao and Gao, Huan-ang and Guo, Meng-Hao and Yang, Shuojin},
   journal = {arXiv:2611.32649},
   year    = {2026}
 }`
@@ -335,7 +335,7 @@ window.SITE_DATA = {
       authors: [
         { name: "Xin-Sheng Chen", self: false },
         { name: "Jiayu Zhu", self: false },
-        { name: "Pei-lin Li", self: true },
+        { name: "Pei-Lin Li", self: true },
         { name: "Hanzheng Wang", self: false },
         { name: "Shuojin Yang", self: false },
         { name: "Meng-Hao Guo", self: false }
@@ -350,7 +350,7 @@ window.SITE_DATA = {
       },
       bibtex: `@article{chen2026presentbench,
   title   = {PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation},
-  author  = {Chen, Xin-Sheng and Zhu, Jiayu and Li, Pei-lin and Wang, Hanzheng and Yang, Shuojin and Guo, Meng-Hao},
+  author  = {Chen, Xin-Sheng and Zhu, Jiayu and Li, Pei-Lin and Wang, Hanzheng and Yang, Shuojin and Guo, Meng-Hao},
   journal = {arXiv:2603.07244},
   year    = {2026}
 }`
@@ -375,7 +375,7 @@ window.SITE_DATA = {
         { name: "Qianrui Yang", self: false },
         { name: "Zhe-Han Mo", self: false },
         { name: "Yiqing Shen", self: false },
-        { name: "Pei-lin Li", self: true },
+        { name: "Pei-Lin Li", self: true },
         { name: "Xinjie Lin", self: false },
         { name: "Jinnian Zhang", self: false },
         { name: "Xin-Sheng Chen", self: false },
@@ -397,7 +397,7 @@ window.SITE_DATA = {
       },
       bibtex: `@inproceedings{guo2025rbenchv,
   title     = {RBench-V: A Primary Assessment for Visual Reasoning Models with Multimodal Outputs},
-  author    = {Guo, Meng-Hao and Chu, Xuanyu and Yang, Qianrui and Mo, Zhe-Han and Shen, Yiqing and Li, Pei-lin and Lin, Xinjie and Zhang, Jinnian and Chen, Xin-Sheng and Zhang, Yi and Nakayama, Kiyohiro and Geng, Zhengyang and Peng, Houwen and Hu, Han and Hu, Shi-Min},
+  author    = {Guo, Meng-Hao and Chu, Xuanyu and Yang, Qianrui and Mo, Zhe-Han and Shen, Yiqing and Li, Pei-Lin and Lin, Xinjie and Zhang, Jinnian and Chen, Xin-Sheng and Zhang, Yi and Nakayama, Kiyohiro and Geng, Zhengyang and Peng, Houwen and Hu, Han and Hu, Shi-Min},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
   volume    = {38},
   year      = {2025}
