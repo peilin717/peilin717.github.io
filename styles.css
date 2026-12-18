@@ -88,10 +88,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Painterly Gilded-Wash Ambient Backdrop + Fine Cotton Paper Grain + Particle Canvas */
+/* Painterly Gilded-Wash Ambient Backdrop (static GPU-friendly gradient) */
 .ambient-wash {
   position: fixed;
-  inset: -6%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
@@ -99,8 +99,7 @@ body {
     radial-gradient(660px 540px at 10% 76%, rgba(46, 78, 120, 0.11), transparent 68%),
     radial-gradient(520px 420px at 54% 38%, rgba(204, 158, 78, 0.09), transparent 70%),
     radial-gradient(420px 360px at 20% 16%, rgba(168, 122, 48, 0.085), transparent 70%);
-  animation: auraDrift 22s ease-in-out infinite alternate;
-  transition: opacity 400ms ease;
+  contain: strict;
 }
 
 html[data-theme="dark"] .ambient-wash {
@@ -111,27 +110,9 @@ html[data-theme="dark"] .ambient-wash {
     radial-gradient(420px 360px at 20% 16%, rgba(196, 148, 68, 0.12), transparent 70%);
 }
 
-@keyframes auraDrift {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(-1.4%, 1.2%, 0) scale(1.03); }
-  100% { transform: translate3d(1.2%, -1.0%, 0) scale(1.01); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient-wash { animation: none; }
-}
-
+/* Lightweight pure-CSS paper micro-texture (replaces costly live SVG feTurbulence) */
 .paper-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-
-html[data-theme="dark"] .paper-grain {
-  opacity: 0.035;
+  display: none;
 }
 
 #ambient-canvas {
@@ -139,6 +120,7 @@ html[data-theme="dark"] .paper-grain {
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  contain: strict;
 }
 
 .topbar,
@@ -170,10 +152,12 @@ a:hover {
   top: 0;
   z-index: 100;
   height: var(--topbar-height);
-  background: var(--bg-topbar);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(249, 248, 245, 0.96);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] .topbar {
+  background: rgba(18, 18, 20, 0.96);
 }
 
 .topbar-inner {
@@ -355,9 +339,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 .profile-card {
   position: relative;
-  background: rgba(255, 254, 251, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 254, 251, 0.94);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 26px 22px 22px;
@@ -366,7 +348,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 html[data-theme="dark"] .profile-card {
-  background: rgba(24, 24, 30, 0.74);
+  background: rgba(24, 24, 30, 0.93);
 }
 
 .profile-card::before {
@@ -726,9 +708,7 @@ html[data-theme="dark"] .profile-card {
 
 .pub-card {
   position: relative;
-  background: rgba(255, 254, 251, 0.80);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 254, 251, 0.95);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 18px 20px;
@@ -737,7 +717,7 @@ html[data-theme="dark"] .profile-card {
 }
 
 html[data-theme="dark"] .pub-card {
-  background: rgba(24, 24, 30, 0.76);
+  background: rgba(24, 24, 30, 0.93);
 }
 
 .pub-card:hover {
@@ -1193,15 +1173,13 @@ html[data-theme="dark"] .venue-badge.is-featured {
   padding: 20px 22px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 254, 251, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 254, 251, 0.95);
   box-shadow: var(--shadow-card);
   transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 html[data-theme="dark"] .hobby-feature-card {
-  background: rgba(24, 24, 30, 0.78);
+  background: rgba(24, 24, 30, 0.93);
 }
 
 .hobby-feature-card::before {
@@ -1317,9 +1295,7 @@ html[data-theme="dark"] .hobby-feature-card {
   padding: 18px 18px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 254, 251, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 254, 251, 0.95);
   box-shadow: var(--shadow-card);
   text-decoration: none;
   color: inherit;
@@ -1327,7 +1303,7 @@ html[data-theme="dark"] .hobby-feature-card {
 }
 
 html[data-theme="dark"] .story-card {
-  background: rgba(24, 24, 30, 0.78);
+  background: rgba(24, 24, 30, 0.93);
 }
 
 .story-card::before {
