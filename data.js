@@ -241,7 +241,7 @@ window.SITE_DATA = {
       featured: true,
       venueShort: "ICLR 2027",
       highlightBadge: { en: "First Author", zh: "第一作者" },
-      thumbnail: "assets/papers/jicl.png",
+      thumbnail: "assets/papers/jicl.jpg?v=20261220",
       venueFull: {
         en: "International Conference on Learning Representations (ICLR), 2027 · First Author",
         zh: "ICLR 2027 (International Conference on Learning Representations) · 第一作者"
