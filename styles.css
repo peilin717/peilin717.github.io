@@ -788,14 +788,14 @@ html[data-theme="dark"] .pub-card {
   gap: 5px;
   padding: 2.5px 9px;
   border-radius: 5px;
-  border: 1px solid rgba(158, 115, 40, 0.62);
+  border: 1px solid rgba(158, 115, 40, 0.56);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.025em;
-  background: linear-gradient(135deg, #c79a44 0%, #dfb866 52%, #a87b2b 100%);
-  color: #fffdf8;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.40), 0 2px 9px rgba(158, 115, 40, 0.24);
+  background: linear-gradient(135deg, rgba(223, 185, 108, 0.22) 0%, rgba(196, 150, 66, 0.11) 100%);
+  color: #845d19;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.72), 0 1px 6px rgba(158, 115, 40, 0.12);
 }
 
 html[data-theme="dark"] .venue-badge:not(.preprint):not(.is-featured) {
