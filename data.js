@@ -133,28 +133,24 @@ window.SITE_DATA = {
       en: [
         "I am a third-year undergraduate student (Class of 2024) at <strong>Tsinghua University</strong>, pursuing dual bachelor’s degrees in <strong>Computer Science &amp; Technology (B.Eng.)</strong> and <strong>Finance (B.Econ.)</strong>.",
         "I am currently an undergraduate research intern at the <a href=\"https://cg.cs.tsinghua.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">Graphics &amp; Geometric Computing Group</a> (advised by Prof. <a href=\"https://cg.cs.tsinghua.edu.cn/shimin.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Shi-Min Hu</a>, Dr. <a href=\"https://menghaoguo.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Meng-Hao Guo</a>, and <a href=\"https://www.cs.tsinghua.edu.cn/info/1258/7050.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Shuojin Yang</a>) and the <a href=\"https://air-dream.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">AIR-DREAM Lab</a> at the Institute for AI Industry Research (AIR), Tsinghua University (advised by Prof. <a href=\"https://zhanxianyuan.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">Xianyuan Zhan</a>).",
-        "My research focuses on <strong>Multimodal Large Language Models</strong> and <strong>In-Context Embodied Foundation Models</strong>—specifically benchmarking and training reliable agents that acquire rules from context, resist misleading information, and generalize across digital and physical worlds."
+        "My research centers on two main directions: (1) <strong>Control and In-Context Learning in LLMs and MLLMs</strong>, investigating how foundation models reliably acquire contextual rules, arbitrate rule boundaries, and achieve controllable decision-making; and (2) <strong>In-Context Embodied Foundation Models</strong>, exploring unified representations and in-context generalization for real-world robotic adaptation."
       ],
       zh: [
         "我是<strong>清华大学</strong> 2024 级本科生，攻读<strong>计算机科学与技术（工学学士）</strong>与<strong>金融学（经济学学士）</strong>双学位。",
         "我目前在清华大学<a href=\"https://cg.cs.tsinghua.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">图形学与几何计算组</a>（指导教师：<a href=\"https://cg.cs.tsinghua.edu.cn/shimin.htm\" target=\"_blank\" rel=\"noopener noreferrer\">胡事民</a>教授、<a href=\"https://menghaoguo.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">国孟昊</a>、<a href=\"https://www.cs.tsinghua.edu.cn/info/1258/7050.htm\" target=\"_blank\" rel=\"noopener noreferrer\">杨烁今</a>）以及清华大学智能产业研究院（AIR）<a href=\"https://air-dream.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">AIR-DREAM 实验室</a>（指导教师：<a href=\"https://zhanxianyuan.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">詹仙园</a>教授）担任本科生科研实习生。",
-        "我的研究聚焦于<strong>多模态大模型</strong>与 <strong>In-Context 具身基模</strong>，重点关注智能体如何可靠地从上下文学习新规则、甄别误导信息，并实现数字世界到物理世界的泛化决策。"
+        "我的研究围绕两条主线展开：一是<strong>大模型与多模态大模型的控制与上下文学习（In-Context Learning）</strong>，探索模型如何可靠地从上下文习得新规则、判别规则边界并实现可控决策；二是 <strong>In-Context 具身基模</strong>，探索借助通用表征与上下文泛化能力，使具身智能体在真实物理世界中高效适应新任务。"
       ]
     },
     interests: {
       en: [
-        { text: "Large Language Models (LLMs)", accent: true },
-        { text: "Robotics & Embodied AI", accent: true },
-        { text: "In-Context Learning", accent: true },
-        { text: "Multimodal Reasoning", accent: false },
-        { text: "Agent Evaluation & Decision Making", accent: false }
+        { text: "In-Context Learning", accent: false },
+        { text: "LLM & MLLM Control", accent: false },
+        { text: "In-Context Embodied Foundation Models", accent: false }
       ],
       zh: [
-        { text: "大语言模型 (LLM)", accent: true },
-        { text: "机器人与具身智能", accent: true },
-        { text: "上下文学习 (ICL)", accent: true },
-        { text: "多模态推理", accent: false },
-        { text: "智能体评测与决策", accent: false }
+        { text: "上下文学习 (ICL)", accent: false },
+        { text: "大模型与多模态控制", accent: false },
+        { text: "In-Context 具身基模", accent: false }
       ]
     }
   },
