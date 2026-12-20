@@ -240,11 +240,10 @@ window.SITE_DATA = {
       category: "conference",
       featured: true,
       venueShort: "ICLR 2027",
-      highlightBadge: { en: "First Author", zh: "第一作者" },
       thumbnail: "assets/papers/jicl.jpg?v=20261220",
       venueFull: {
-        en: "International Conference on Learning Representations (ICLR), 2027 · First Author",
-        zh: "ICLR 2027 (International Conference on Learning Representations) · 第一作者"
+        en: "International Conference on Learning Representations (ICLR), 2027",
+        zh: "ICLR 2027 (International Conference on Learning Representations)"
       },
       tag: { en: "LLM · In-Context Learning", zh: "大模型 · 上下文学习" },
       title: {
