@@ -545,8 +545,8 @@ window.SITE_DATA = {
 
   hobby: {
     intro: {
-      en: "Beyond AI research and finance, I am deeply fond of literature and creative writing—especially modern short fiction exploring narrative structure, quiet irony, and contemporary fables. Below are three of my Chinese short stories made public for reading:",
-      zh: "在科研与学习之外，我热爱文学阅读与小说创作，喜欢借助多声部叙事、冷面反讽与现代寓言来观察人世与自我。这里公开三篇我近期创作的短篇小说，欢迎点开阅读："
+      en: "Beyond AI research and finance, I am deeply fond of literature and creative writing. Below are three of my Chinese short stories made public for reading:",
+      zh: "在科研与学习之外，我热爱文学阅读与小说创作。这里公开三篇我近期创作的短篇小说，欢迎点开阅读："
     },
     works: [
       {
