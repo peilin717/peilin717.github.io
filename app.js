@@ -386,7 +386,7 @@
     const year = new Date().getFullYear();
     document.getElementById("site-footer").innerHTML =
       "<span>&copy; " + year + " " + escapeHtml(t(DATA.profile.name)) + " · " + escapeHtml(t(DATA.meta.lastUpdated)) + "</span>" +
-      "<span>" + escapeHtml(ui.footerRight) + "</span>";
+      (ui.footerRight ? "<span>" + escapeHtml(ui.footerRight) + "</span>" : "");
   }
 
   function renderTimeline(items, containerId) {

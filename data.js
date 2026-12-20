@@ -55,7 +55,7 @@ window.SITE_DATA = {
         copiedEmail: "Email copied to clipboard",
         zoomHint: "Click to enlarge"
       },
-      footerRight: "Built with pure HTML/CSS/JS · Hosted on GitHub Pages"
+      footerRight: ""
     },
     zh: {
       pageTitle: "李沛霖 (Pei-Lin Li) — 清华大学学术主页",
@@ -94,7 +94,7 @@ window.SITE_DATA = {
         copiedEmail: "邮箱地址已复制",
         zoomHint: "点击查看大图"
       },
-      footerRight: "纯静态 HTML/CSS/JS 构建 · 可直接部署至 GitHub Pages"
+      footerRight: ""
     }
   },
 
