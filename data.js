@@ -45,7 +45,7 @@ window.SITE_DATA = {
       filters: {
         all: "All",
         conference: "Conference",
-        preprint: "Paper"
+        preprint: "Preprint"
       },
       buttons: {
         abstract: "Abstract",
@@ -84,7 +84,7 @@ window.SITE_DATA = {
       filters: {
         all: "全部",
         conference: "会议论文",
-        preprint: "论文"
+        preprint: "预印本"
       },
       buttons: {
         abstract: "摘要",
@@ -283,8 +283,8 @@ window.SITE_DATA = {
       venueShort: "arXiv 2026",
       thumbnail: "assets/papers/iclworld.png",
       venueFull: {
-        en: "arXiv paper arXiv:2611.32649, Nov 2026",
-        zh: "arXiv 论文 arXiv:2611.32649，2026 年 11 月"
+        en: "arXiv preprint arXiv:2611.32649, Nov 2026",
+        zh: "arXiv 预印本 arXiv:2611.32649，2026 年 11 月"
       },
       tag: { en: "Agents · Robotics", zh: "智能体 · 机器人" },
       title: {
@@ -324,8 +324,8 @@ window.SITE_DATA = {
       venueShort: "arXiv 2026",
       thumbnail: "assets/papers/presentbench.png",
       venueFull: {
-        en: "arXiv paper arXiv:2603.07244, Mar 2026",
-        zh: "arXiv 论文 arXiv:2603.07244，2026 年 3 月"
+        en: "arXiv preprint arXiv:2603.07244, Mar 2026",
+        zh: "arXiv 预印本 arXiv:2603.07244，2026 年 3 月"
       },
       tag: { en: "Benchmark · Generation", zh: "评测基准 · 内容生成" },
       title: {
