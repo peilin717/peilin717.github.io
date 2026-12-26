@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="RDFZ Logo">
+  <defs>
+    <!-- Top clockwise arc for English text (radius 79.2, centered vertically in 70.5..94 track) -->
+    <path id="rdfz-top-arc" d="M 27.0,130.7 A 79.2,79.2 0 1,1 173.0,130.7" />
+    <!-- Bottom counter-clockwise arc for Chinese text (radius 86.0, centered vertically in 70.5..94 track) -->
+    <path id="rdfz-bottom-arc" d="M 29.8,149.8 A 86.0,86.0 0 0,0 170.2,149.8" />
+  </defs>
+
+  <!-- White circular base -->
+  <circle cx="100" cy="100" r="95" fill="#ffffff" />
+
+  <!-- Outer & Inner Navy Rings -->
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#163b8c" stroke-width="2.6" />
+  <circle cx="100" cy="100" r="70.5" fill="none" stroke="#163b8c" stroke-width="2.2" />
+
+  <!-- Top Circular English Name -->
+  <text fill="#163b8c" font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" font-size="10.0" font-weight="700" letter-spacing="0.35">
+    <textPath href="#rdfz-top-arc" startOffset="50%" text-anchor="middle">THE HIGH SCHOOL AFFILIATED TO RENMIN UNIVERSITY OF CHINA</textPath>
+  </text>
+
+  <!-- Bottom Circular Chinese Name (Crimson Red) -->
+  <text fill="#c81e2b" font-family="'STKaiti', 'KaiTi', 'Noto Serif SC', 'Songti SC', serif" font-size="14.5" font-weight="700" letter-spacing="2.1">
+    <textPath href="#rdfz-bottom-arc" startOffset="50%" text-anchor="middle">中国人民大学附属中学</textPath>
+  </text>
+
+  <!-- Center Iconic RDFZ Emblem ("人" / "A") -->
+  <!-- Left Navy Pillar -->
+  <polygon points="39,123 102.5,35 115,51.5 64,123" fill="#123584" />
+
+  <!-- Right Cyan Arch Leg -->
+  <path d="M 118.2,56.5 L 161.5,123 L 130.5,123 C 130.5,103.5 113.5,90.5 90.5,95.5 Z" fill="#00a2e1" />
+
+  <!-- Founding Year 1950 -->
+  <text x="100" y="150" text-anchor="middle" fill="#163b8c" font-family="'Arial Black', 'Inter', Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="3.2">1950</text>
+</svg>

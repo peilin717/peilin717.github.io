@@ -511,6 +511,19 @@ window.SITE_DATA = {
 
   service: [
     {
+      period: "2025 – Present",
+      logo: "assets/logos/rdfz.svg",
+      logoAlt: "RDFZ",
+      role: {
+        en: "Vice President, RDFZ Tsinghua Alumni Association",
+        zh: "人大附中清华校友会副会长"
+      },
+      note: {
+        en: "",
+        zh: ""
+      }
+    },
+    {
       period: "2025 – 2027",
       logo: "assets/logos/tsinghua.svg",
       logoAlt: "Tsinghua University",
