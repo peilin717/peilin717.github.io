@@ -824,29 +824,29 @@ html[data-theme="dark"] .venue-badge.preprint {
 }
 
 .venue-badge.is-featured {
-  padding: 2.5px 9.5px 2.5px 8.5px;
-  border-radius: 4px;
-  background: #24221f;
-  border-color: rgba(176, 134, 62, 0.56);
-  color: #e8cf96;
+  padding: 2px 9px 2px 8px;
+  border-radius: 4.5px;
+  border: 1.75px solid rgba(158, 115, 40, 0.72);
+  background: rgba(158, 115, 40, 0.14);
+  color: #7d5717;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   box-shadow: none;
 }
 
 .venue-badge.is-featured::before {
   content: "";
-  width: 4.5px;
-  height: 4.5px;
+  width: 4px;
+  height: 4px;
   transform: rotate(45deg);
-  background: #d5b268;
+  background: #9e7328;
   flex-shrink: 0;
 }
 
 html[data-theme="dark"] .venue-badge.is-featured {
-  background: #242018;
-  border-color: rgba(223, 185, 108, 0.46);
-  color: #ebd298;
+  border-color: rgba(223, 185, 108, 0.70);
+  background: rgba(223, 185, 108, 0.17);
+  color: #f0d494;
   box-shadow: none;
 }
 
