@@ -220,9 +220,10 @@
         return '<a class="action-chip" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>";
       }).join("");
 
-      const badgeClass = pub.category === "preprint"
+      const badgeThemeClass = pub.badgeTheme ? " is-" + pub.badgeTheme : "";
+      const badgeClass = (pub.category === "preprint"
         ? "venue-badge preprint"
-        : (pub.featured ? "venue-badge is-featured" : "venue-badge");
+        : (pub.featured ? "venue-badge is-featured" : "venue-badge")) + badgeThemeClass;
       const highlightText = t(pub.highlightBadge);
       const highlightHtml = highlightText
         ? '<span class="highlight-badge">' + escapeHtml(highlightText) + "</span>"

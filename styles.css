@@ -798,9 +798,23 @@ html[data-theme="dark"] .pub-card {
   box-shadow: none;
 }
 
-html[data-theme="dark"] .venue-badge:not(.preprint):not(.is-featured) {
+html[data-theme="dark"] .venue-badge:not(.preprint):not(.is-featured):not(.is-sky) {
   border-color: rgba(223, 185, 108, 0.34);
   background: rgba(223, 185, 108, 0.10);
+  color: #dfc07c;
+  box-shadow: none;
+}
+
+.venue-badge.is-sky {
+  border-color: rgba(56, 189, 248, 0.48);
+  background: rgba(125, 211, 252, 0.28);
+  color: var(--accent-primary);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .venue-badge.is-sky {
+  border-color: rgba(125, 211, 252, 0.38);
+  background: rgba(56, 189, 248, 0.18);
   color: #dfc07c;
   box-shadow: none;
 }

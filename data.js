@@ -315,12 +315,13 @@ window.SITE_DATA = {
     },
     {
       id: "pub-presentbench-2026",
-      category: "preprint",
-      venueShort: "arXiv 2026",
+      category: "conference",
+      badgeTheme: "sky",
+      venueShort: "CVM 2027",
       thumbnail: "assets/papers/presentbench.png",
       venueFull: {
-        en: "arXiv preprint arXiv:2603.07244, Mar 2026",
-        zh: "arXiv 预印本 arXiv:2603.07244，2026 年 3 月"
+        en: "Computational Visual Media (CVM), 2027",
+        zh: "CVM 2027 (Computational Visual Media)"
       },
       tag: { en: "Benchmark · Generation", zh: "评测基准 · 内容生成" },
       title: {
@@ -343,11 +344,11 @@ window.SITE_DATA = {
         en: "Existing evaluations of automated slide generation are often coarse-grained and rely on holistic judgments. We propose PresentBench, a fine-grained, rubric-based benchmark for evaluating real-world slide generation containing 238 evaluation instances supplemented with background materials. Each instance is paired with an average of 54.1 manually designed binary checklist items, enabling verifiable, instance-specific evaluation with significantly stronger alignment to human preferences.",
         zh: "现有自动幻灯片生成评测往往粒度粗糙、依赖笼统打分。本文提出基于细粒度评分标准的真实场景评测基准 PresentBench，包含 238 个附带背景资料的评测实例，平均为每个实例人工设计 54.1 条二元核查清单条目，实现可验证、实例级的精准评估，并与人类偏好展现出显著更高的一致性。"
       },
-      bibtex: `@article{chen2026presentbench,
-  title   = {PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation},
-  author  = {Chen, Xin-Sheng and Zhu, Jiayu and Li, Pei-Lin and Wang, Hanzheng and Yang, Shuojin and Guo, Meng-Hao},
-  journal = {arXiv:2603.07244},
-  year    = {2026}
+      bibtex: `@inproceedings{chen2027presentbench,
+  title     = {PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation},
+  author    = {Chen, Xin-Sheng and Zhu, Jiayu and Li, Pei-Lin and Wang, Hanzheng and Yang, Shuojin and Guo, Meng-Hao},
+  booktitle = {Computational Visual Media (CVM)},
+  year      = {2027}
 }`
     },
     {
