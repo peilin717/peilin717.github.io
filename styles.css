@@ -806,17 +806,21 @@ html[data-theme="dark"] .venue-badge:not(.preprint):not(.is-featured):not(.is-sk
 }
 
 .venue-badge.is-sky {
-  border-color: rgba(56, 189, 248, 0.48);
-  background: rgba(125, 211, 252, 0.28);
-  color: var(--accent-primary);
-  box-shadow: none;
+  border-color: rgba(186, 214, 235, 0.72);
+  background: linear-gradient(135deg, #3598d4 0%, #2482be 100%);
+  color: #edf3f9;
+  font-weight: 600;
+  text-shadow: 0 0.5px 1px rgba(14, 48, 78, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 html[data-theme="dark"] .venue-badge.is-sky {
-  border-color: rgba(125, 211, 252, 0.38);
-  background: rgba(56, 189, 248, 0.18);
-  color: #dfc07c;
-  box-shadow: none;
+  border-color: rgba(186, 218, 242, 0.45);
+  background: linear-gradient(135deg, rgba(56, 178, 236, 0.34) 0%, rgba(34, 134, 198, 0.38) 100%);
+  color: #dbe4ef;
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(226, 238, 248, 0.12);
 }
 
 .venue-badge.preprint {
